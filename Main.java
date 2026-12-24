@@ -5,18 +5,24 @@ public class Main
     private static Scanner sc = new Scanner(System.in);
     public static void main(String[] args) 
     {
-        titleScreen();
         
-        int valor = 0;
+        int valor = 0; // Navigational value for main menu.
+        int difficulty = 1; // Difficulty picker.
 
         while(valor != 4)
         {
+            titleScreen();
             menuScreen();
             valor = Integer.parseInt(sc.nextLine());
 
             if(valor == 1)
             {
-                gamePlay();
+                gamePlay(difficulty);
+            }
+            else if (valor == 2)
+            {
+                difficulty = difficultySelect(difficulty);
+                System.out.println();
             }
         }
     }
@@ -50,32 +56,160 @@ public class Main
         System.out.print("CHOOSE AN OPTION: ");
     }
 
-    public static void gamePlay()
+    public static void gamePlay(int difficulty)
     {
-        int value = (int)(Math.random()*(20 - 1 + 1) + 1);
         int attempts = 1;
         int guess;
         
-        do
+        if (difficulty == 1) // Easy
         {
-            System.out.print("Type a value between 1-20 - Attempt " + attempts + ": ");
-            guess = Integer.parseInt(sc.nextLine());
+            int value = (int)(Math.random()*(20 - 1 + 1) + 1);
+            do
+            {
+                System.out.print("Type a value between 1-20 - Attempt " + attempts + ": ");
+                guess = Integer.parseInt(sc.nextLine());
 
-            if (guess == value)
-            {
-                System.out.println("You found it!");
-            }
-            else if (guess > value)
-            {
-                System.out.println("Go lower!");
-            }
-            else if (guess < value)
-            {
-                System.out.println("Go higher!");
-            }
+                if (guess == value)
+                {
+                    System.out.println("You found it!");
+                }
+                else if (guess > value)
+                {
+                    System.out.println("Go lower!");
+                }
+                else if (guess < value)
+                {
+                    System.out.println("Go higher!");
+                }
 
-            attempts++;
+                attempts++;
+            }
+            while (guess != value);
         }
-        while (guess != value);
+        else if (difficulty == 2) // Medium
+        {
+            int value = (int)(Math.random()*(20 - 1 + 1) + 1);
+            do
+            {
+                System.out.print("Type a value between 1-20 - Attempt " + attempts + "/10: ");
+                guess = Integer.parseInt(sc.nextLine());
+
+                if (guess == value)
+                {
+                    System.out.println("You found it!");
+                }
+                else if (guess > value)
+                {
+                    System.out.println("Go lower!");
+                }
+                else if (guess < value)
+                {
+                    System.out.println("Go higher!");
+                }
+
+                attempts++;
+            }
+            while (guess != value && attempts < 11);
+
+            if (attempts >= 11)
+            {
+                System.out.println("You failed.");
+            }
+        }
+        else if (difficulty == 3) // Hard
+        {
+            int value = (int)(Math.random()*(30 - 1 + 1) + 1);
+            do
+            {
+
+                System.out.print("Type a value between 1-30 - Attempt " + attempts + "/10: ");
+                guess = Integer.parseInt(sc.nextLine());
+
+                if (guess == value)
+                {
+                    System.out.println("You found it!");
+                }
+                else if (guess > value)
+                {
+                    System.out.println("Go lower!");
+                }
+                else if (guess < value)
+                {
+                    System.out.println("Go higher!");
+                }
+
+                attempts++;
+            }
+            while (guess != value && attempts < 11);
+
+            if (attempts >= 11)
+            {
+                System.out.println("You failed.");
+            }
+            
+        }
+        else if (difficulty == 4) // Impossible
+        {
+            int value = (int)(Math.random()*(50 - 1 + 1) + 1);
+            do
+            {
+
+                System.out.print("Type a value between 1-50 - Attempt " + attempts + "/10: ");
+                guess = Integer.parseInt(sc.nextLine());
+
+                if (guess == value)
+                {
+                    System.out.println("You found it!");
+                }
+                else if (guess > value)
+                {
+                    System.out.println("Go lower!");
+                }
+                else if (guess < value)
+                {
+                    System.out.println("Go higher!");
+                }
+
+                attempts++;
+            }
+            while (guess != value && attempts < 11);
+
+            if (attempts >= 11)
+            {
+                System.out.println("You failed.");
+            }
+        }
+    }
+
+    public static int difficultySelect(int difficulty)
+    {
+        System.out.println("--------------------");
+        System.out.println("1. Easy - From 1-20 with unlimited tries and hints.");
+        System.out.println("2. Medium - From 1-20 with ten limited tries and hints.");
+        System.out.println("3. Hard - From 1-30 with ten limited tries and hints.");
+        System.out.println("4. Impossible - From 1-50 with ten limited tries and hints.");
+        System.out.println("NOTE: You get higher scores equivalent to your difficulty picked (i.e. Winning in Hard gives you more points than winning in Easy.");
+        System.out.println("");
+        System.out.println("CHOOSE AN OPTION: ");
+        difficulty = Integer.parseInt(sc.nextLine());
+
+        switch (difficulty)
+        {
+            case 1:
+                System.out.println("Easy difficulty picked.");
+                return 1;
+            case 2:
+                System.out.println("Medium difficulty picked.");
+                return 2;
+            case 3:
+                System.out.println("Hard difficulty picked.");
+                return 3;
+            case 4:
+                System.out.println("Impossible difficulty picked.");
+                return 4;
+            default:
+                System.out.println("Pick again.");
+                return difficultySelect(difficulty);
+        }
     }
 }
