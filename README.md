@@ -1,0 +1,17 @@
+# Guessing Game
+> By Alex Florez
+
+## About
+This is a Java game where you get to *guess a randomly generated number*, the objective is to find the answer in the fewest tries possible.
+
+The game has four types of difficulty:
+* **Easy** - From 1-20 with unlimited tries and hints.
+* **Medium** - From 1-20 with ten limited tries and hints.
+* **Hard** - From 1-30 with ten limited tries and hints.
+* **Impossible** - From 1-50 with ten limited tries and hints.
+
+## Credits
+**All code was made by me, Alex Florez, without the help of any LLMs.**
+**Written in Code - OSS.**
+
+The purpose of this project is to apply what I learned in my first semester of Java into a project that I find interesting.
