@@ -3,6 +3,9 @@ import java.util.Scanner;
 public class Main 
 {
     private static Scanner sc = new Scanner(System.in);
+
+    static int highScoreAttemptCount = 100;
+    static int highScoreDifficulty = 1;
     public static void main(String[] args) 
     {
         
@@ -23,6 +26,10 @@ public class Main
             {
                 difficulty = difficultySelect(difficulty);
                 System.out.println();
+            }
+            else if (valor == 3)
+            {
+                highScoreScreen();
             }
         }
     }
@@ -58,7 +65,7 @@ public class Main
 
     public static void gamePlay(int difficulty)
     {
-        int attempts = 1;
+        int attempts = 0;
         int guess;
         
         if (difficulty == 1) // Easy
@@ -85,6 +92,23 @@ public class Main
                 attempts++;
             }
             while (guess != value);
+
+            if (difficulty < highScoreDifficulty)
+            {
+            
+            }
+            else if (difficulty == highScoreDifficulty)
+            {
+                if (attempts < highScoreAttemptCount)
+                {
+                    highScoreAttemptCount = attempts;
+                }
+            }
+            else if (difficulty > highScoreDifficulty)
+            {
+                highScoreAttemptCount = attempts;
+                highScoreDifficulty = difficulty;
+            }
         }
         else if (difficulty == 2) // Medium
         {
@@ -114,6 +138,22 @@ public class Main
             if (attempts >= 11)
             {
                 System.out.println("You failed.");
+            }
+            else if (difficulty < highScoreDifficulty)
+            {
+            
+            }
+            else if (difficulty == highScoreDifficulty)
+            {
+                if (attempts < highScoreAttemptCount)
+                {
+                    highScoreAttemptCount = attempts;
+                }
+            }
+            else if (difficulty > highScoreDifficulty)
+            {
+                highScoreAttemptCount = attempts;
+                highScoreDifficulty = difficulty;
             }
         }
         else if (difficulty == 3) // Hard
@@ -146,6 +186,22 @@ public class Main
             {
                 System.out.println("You failed.");
             }
+            else if (difficulty < highScoreDifficulty)
+            {
+            
+            }
+            else if (difficulty == highScoreDifficulty)
+            {
+                if (attempts < highScoreAttemptCount)
+                {
+                    highScoreAttemptCount = attempts;
+                }
+            }
+            else if (difficulty > highScoreDifficulty)
+            {
+                highScoreAttemptCount = attempts;
+                highScoreDifficulty = difficulty;
+            }
             
         }
         else if (difficulty == 4) // Impossible
@@ -177,6 +233,22 @@ public class Main
             if (attempts >= 11)
             {
                 System.out.println("You failed.");
+            }
+            else if (difficulty < highScoreDifficulty)
+            {
+            
+            }
+            else if (difficulty == highScoreDifficulty)
+            {
+                if (attempts < highScoreAttemptCount)
+                {
+                    highScoreAttemptCount = attempts;
+                }
+            }
+            else if (difficulty > highScoreDifficulty)
+            {
+                highScoreAttemptCount = attempts;
+                highScoreDifficulty = difficulty;
             }
         }
     }
@@ -211,5 +283,16 @@ public class Main
                 System.out.println("Pick again.");
                 return difficultySelect(difficulty);
         }
+    }
+
+    public static void highScoreScreen()
+    {
+        System.out.println("--------------------");
+        System.out.println("-Highscore-");
+        System.out.println("Attempts: " + highScoreAttemptCount);
+        System.out.println("Difficulty: " + highScoreDifficulty);
+        System.out.println();
+        System.out.print("GO BACK? (Type anything): ");
+        sc.nextLine();
     }
 }
