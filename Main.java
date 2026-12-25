@@ -65,7 +65,6 @@ public class Main
             System.out.println("(Current: Hard)");
         else if (difficulty == 4)
             System.out.println("(Current: Impossible)");
-
         System.out.println("3. Highscore");
         System.out.println("4. Exit");
         System.out.println("");
@@ -299,7 +298,14 @@ public class Main
         System.out.println("--------------------");
         System.out.println("-Highscore-");
         System.out.println("Attempts: " + highScoreAttemptCount);
-        System.out.println("Difficulty: " + highScoreDifficulty);
+        if (highScoreDifficulty == 1)
+            System.out.println("Difficulty: Easy");
+        else if (highScoreDifficulty == 2)
+            System.out.println("Difficulty: Medium");
+        else if (highScoreDifficulty == 3)
+            System.out.println("Difficulty: Hard");
+        else if (highScoreDifficulty == 4)
+            System.out.println("Difficulty: Impossible");
         System.out.println();
         System.out.print("GO BACK? (Type anything): ");
         sc.nextLine();
