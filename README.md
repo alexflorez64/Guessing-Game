@@ -1,6 +1,3 @@
-# Guessing Game
-> By Alex Florez
-                 
 ```
    _____                     _                _____                      
   / ____|                   (_)              / ____|                     
