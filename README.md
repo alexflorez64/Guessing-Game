@@ -10,6 +10,11 @@ The game has four types of difficulty:
 * **Hard** - From 1-30 with ten limited tries and hints.
 * **Impossible** - From 1-50 with ten limited tries and hints.
 
+## How to Play
+On the Github page, click the **green Code button** >>> Codespaces >>> solid xylophone >>> Go to terminal and type `java Main`.
+
+You can also download the game from Releases.
+
 ## Credits
 **All code was made by me, Alex Florez, without the help of any LLMs.**
 **Written in Code - OSS.**
