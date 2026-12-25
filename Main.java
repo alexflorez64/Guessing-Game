@@ -15,7 +15,7 @@ public class Main
         while(valor != 4)
         {
             titleScreen();
-            menuScreen();
+            menuScreen(difficulty);
             valor = Integer.parseInt(sc.nextLine());
 
             if(valor == 1)
@@ -53,10 +53,19 @@ public class Main
                         "          |___/                                                          ");
     }
 
-    public static void menuScreen()
+    public static void menuScreen(int difficulty)
     {
         System.out.println("1. Play");
-        System.out.println("2. Change Difficulty");
+        System.out.print("2. Change Difficulty ");
+        if (difficulty == 1)
+            System.out.println("(Current: Easy)");
+        else if (difficulty == 2)
+            System.out.println("(Current: Medium)");
+        else if (difficulty == 3)
+            System.out.println("(Current: Hard)");
+        else if (difficulty == 4)
+            System.out.println("(Current: Impossible)");
+
         System.out.println("3. Highscore");
         System.out.println("4. Exit");
         System.out.println("");
